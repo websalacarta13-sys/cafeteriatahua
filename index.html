@@ -1,0 +1,1555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canttú Café | Café, Desayunos & Postres en Huaraz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Lato:wght@100;300;400;700;900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gray-dark: #2c2c2c;
+            --gray-medium: #4a4a4a;
+            --gray-light: #6b6b6b;
+            --red: #c0392b;
+            --red-light: #e74c3c;
+            --red-dark: #922b21;
+            --red-glow: #ff3333;
+            --yellow-dark: #b8860b;
+            --yellow-medium: #daa520;
+            --yellow-light: #f0e68c;
+            --white: #ffffff;
+            --black: #1a1a1a;
+            --cream: #f5f0e8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--gray-dark);
+            color: var(--white);
+            overflow-x: hidden;
+            font-weight: 300;
+            letter-spacing: 0.3px;
+        }
+
+        /* PUNTITOS BRILLANTES ROJOS */
+        .sparkle-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--red-glow);
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+            opacity: 0;
+            box-shadow: 0 0 6px var(--red-glow), 0 0 12px var(--red-light);
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            background: var(--black);
+            padding: 10px 0;
+            font-size: 12px;
+            text-align: center;
+            border-bottom: 2px solid var(--red);
+            font-family: 'Lato', sans-serif;
+            font-weight: 300;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .top-bar a {
+            color: var(--red-light);
+            text-decoration: none;
+            margin: 0 20px;
+            transition: color 0.3s;
+            font-weight: 400;
+        }
+
+        .top-bar a:hover {
+            color: var(--white);
+        }
+
+        .top-bar .phone-highlight {
+            color: var(--red-glow);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--gray-dark) 0%, var(--gray-medium) 100%);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-bottom: 3px solid var(--red);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--red);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-style: italic;
+        }
+
+        .logo span {
+            color: var(--white);
+            font-weight: 400;
+            font-style: normal;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            letter-spacing: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        nav a {
+            font-family: 'Lato', sans-serif;
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 300;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            transition: all 0.3s;
+            padding: 10px 18px;
+            border-radius: 25px;
+        }
+
+        nav a:hover {
+            background: var(--red);
+            color: var(--white);
+            font-weight: 400;
+        }
+
+        .order-btn {
+            font-family: 'Lato', sans-serif;
+            background: var(--red);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 30px;
+            font-weight: 400;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 2px solid var(--red);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 13px;
+        }
+
+        .order-btn:hover {
+            background: transparent;
+            color: var(--red);
+            transform: scale(1.05);
+        }
+
+        /* HERO */
+        .hero {
+            position: relative;
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.7)), url('https://images.happycow.net/ca2b07296254e800c4ce31b80ec0f2c73b0a5aaa.jpeg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.8);
+            animation: fadeInUp 1s ease;
+            letter-spacing: 4px;
+            line-height: 1.1;
+            font-style: italic;
+            color: var(--white);
+        }
+
+        .hero h1 .highlight {
+            color: var(--red);
+            display: block;
+            font-family: 'Great Vibes', cursive;
+            font-size: 90px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 10px rgba(231, 76, 60, 0.5);
+            margin-top: 10px;
+        }
+
+        .hero p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            margin-bottom: 40px;
+            color: var(--cream);
+            font-weight: 300;
+            animation: fadeInUp 1s ease 0.3s both;
+            letter-spacing: 1px;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .btn-primary {
+            font-family: 'Lato', sans-serif;
+            background: var(--red);
+            color: var(--white);
+            padding: 18px 45px;
+            border-radius: 35px;
+            font-weight: 400;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 3px solid var(--red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary {
+            font-family: 'Lato', sans-serif;
+            background: transparent;
+            color: var(--white);
+            padding: 18px 45px;
+            border-radius: 35px;
+            font-weight: 300;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 3px solid var(--white);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SECCIONES */
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            font-style: italic;
+            text-shadow: 1px 1px 2px rgba(231, 76, 60, 0.2);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            color: var(--gray-light);
+            margin-bottom: 60px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        /* SOBRE NOSOTROS */
+        .about {
+            background: linear-gradient(180deg, var(--gray-dark) 0%, var(--gray-medium) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--red);
+            margin-bottom: 25px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .about-text p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            line-height: 1.9;
+            color: #d0d0d0;
+            margin-bottom: 20px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .about-text p strong {
+            font-family: 'Lato', sans-serif;
+            font-weight: 400;
+            color: var(--red-light);
+            letter-spacing: 1px;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .feature-box {
+            background: rgba(231, 76, 60, 0.08);
+            padding: 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            background: rgba(231, 76, 60, 0.15);
+        }
+
+        .feature-box .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--red);
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .feature-box p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            color: #aaa;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* MENÚ */
+        .menu-section {
+            background: var(--black);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+        }
+
+        .menu-card {
+            background: linear-gradient(145deg, var(--gray-dark), var(--gray-medium));
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: 2px solid transparent;
+            position: relative;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--red);
+            box-shadow: 0 20px 40px rgba(231, 76, 60, 0.2);
+        }
+
+        .menu-card .badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--red);
+            color: var(--white);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 400;
+            z-index: 2;
+            font-family: 'Lato', sans-serif;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .menu-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .menu-card-content {
+            padding: 30px;
+        }
+
+        .menu-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--red);
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .menu-card p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 16px;
+            color: #bbb;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .menu-card .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--red-light);
+            letter-spacing: 1px;
+        }
+
+        .menu-card .price span {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 15px;
+            color: #888;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* GALERÍA */
+        .gallery {
+            background: linear-gradient(180deg, var(--gray-medium) 0%, var(--gray-dark) 100%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.85));
+            padding: 35px 25px 25px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--red);
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .gallery-overlay p {
+            font-family: 'Cormorant Garamond', serif;
+            color: #ccc;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* OPINIONES */
+        .reviews {
+            background: var(--black);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        .review-card {
+            background: linear-gradient(145deg, var(--gray-dark), var(--gray-medium));
+            padding: 40px;
+            border-radius: 20px;
+            border-left: 4px solid var(--red);
+            transition: transform 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateX(10px);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .review-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: var(--red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 22px;
+        }
+
+        .review-info h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--red);
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .review-info .stars {
+            color: var(--red-light);
+            font-size: 16px;
+            letter-spacing: 3px;
+        }
+
+        .review-info .source {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 13px;
+            color: #888;
+            font-weight: 400;
+            letter-spacing: 1px;
+            font-style: italic;
+        }
+
+        .review-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            line-height: 1.8;
+            color: #ccc;
+            font-style: italic;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .review-text::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            color: var(--red);
+            line-height: 0;
+            vertical-align: -20px;
+            margin-right: 8px;
+            font-weight: 700;
+        }
+
+        /* UBICACIÓN */
+        .location {
+            background: linear-gradient(180deg, var(--gray-dark) 0%, var(--black) 100%);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .location-info {
+            padding: 30px;
+        }
+
+        .location-info h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            color: var(--red);
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .info-item .icon {
+            font-size: 26px;
+            color: var(--red);
+            min-width: 35px;
+        }
+
+        .info-item h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 18px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .info-item p, .info-item a {
+            font-family: 'Cormorant Garamond', serif;
+            color: #bbb;
+            font-size: 17px;
+            text-decoration: none;
+            line-height: 1.7;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item a:hover {
+            color: var(--red);
+        }
+
+        .phone-box {
+            background: rgba(231, 76, 60, 0.1);
+            border: 2px solid var(--red);
+            border-radius: 15px;
+            padding: 20px 30px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .phone-box:hover {
+            background: rgba(231, 76, 60, 0.2);
+            transform: scale(1.02);
+        }
+
+        .phone-box .phone-icon {
+            font-size: 30px;
+            color: var(--red);
+        }
+
+        .phone-box .phone-details h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--red);
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .phone-box .phone-details a {
+            font-family: 'Playfair Display', serif;
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .phone-box .phone-details a:hover {
+            color: var(--red-light);
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            border: 3px solid var(--red);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            filter: grayscale(30%) contrast(1.1);
+        }
+
+        .hours-badge {
+            display: inline-block;
+            background: rgba(231, 76, 60, 0.1);
+            border: 2px solid var(--red);
+            padding: 18px 35px;
+            border-radius: 15px;
+            margin-top: 25px;
+        }
+
+        .hours-badge .status {
+            font-family: 'Lato', sans-serif;
+            color: #4CAF50;
+            font-weight: 400;
+            font-size: 13px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hours-badge .time {
+            font-family: 'Playfair Display', serif;
+            color: var(--red-light);
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--black);
+            border-top: 3px solid var(--red);
+            padding: 80px 20px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto 50px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--red);
+            font-size: 20px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .footer-col p {
+            font-family: 'Cormorant Garamond', serif;
+            color: #888;
+            font-size: 16px;
+            line-height: 1.8;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 14px;
+        }
+
+        .footer-col a {
+            font-family: 'Cormorant Garamond', serif;
+            color: #aaa;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-col a:hover {
+            color: var(--red);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gray-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--red);
+            font-size: 22px;
+            transition: all 0.3s;
+            border: 2px solid var(--red);
+        }
+
+        .social-links a:hover {
+            background: var(--red);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .footer-phone {
+            margin-top: 20px;
+            padding: 15px 20px;
+            background: rgba(231, 76, 60, 0.1);
+            border-radius: 12px;
+            border: 1px solid var(--red);
+        }
+
+        .footer-phone a {
+            font-family: 'Playfair Display', serif;
+            color: var(--red-light);
+            font-size: 20px;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid var(--gray-medium);
+        }
+
+        .footer-bottom p {
+            font-family: 'Cormorant Garamond', serif;
+            color: #666;
+            font-size: 15px;
+            letter-spacing: 1px;
+            font-weight: 400;
+        }
+
+        .footer-bottom a {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--red);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 28px;
+            }
+            
+            .logo span {
+                font-size: 26px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+            
+            .hero h1 .highlight {
+                font-size: 56px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .about-grid, .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+            
+            .section-subtitle {
+                font-size: 16px;
+            }
+
+            .phone-box .phone-details a {
+                font-size: 20px;
+            }
+        }
+
+        /* ANIMACIONES */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--red);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--red-light);
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkle-bg" id="sparkles"></div>
+
+    <!-- TOP BAR CON TELÉFONO DESTACADO -->
+    <div class="top-bar">
+        <a href="tel:+51933080083">📞 <span class="phone-highlight">+51 933 080 083</span></a>
+        <a href="https://wa.me/51933080083">💬 WhatsApp</a>
+        <a href="https://www.instagram.com/canttucafe" target="_blank">📸 Instagram</a>
+        <span style="color: var(--red-light);">🌿 100% Vegano & Vegetariano</span>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <div class="logo">CANTTÚ <span>CAFÉ</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#menu">Menú</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                </ul>
+            </nav>
+            <a href="tel:+51933080083" class="order-btn">📞 +51 933 080 083</a>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>El Sabor de <span class="highlight">Huaraz</span></h1>
+            <p>Desayunos veganos, waffles artesanales, cafés especiales y postres sin gluten.<br>Ingredientes naturales, saludables y deliciosos en el corazón de la ciudad.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn-primary">Ver Nuestro Menú</a>
+                <a href="#ubicacion" class="btn-secondary">Cómo Llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section class="about" id="nosotros">
+        <div class="container">
+            <h2 class="section-title fade-in">Sobre Nosotros</h2>
+            <p class="section-subtitle fade-in">Un rincón acogedor en el centro de Huaraz para los amantes del buen café y la comida consciente</p>
+            
+            <div class="about-grid fade-in">
+                <div class="about-text">
+                    <h3>🌿 Café con Conciencia</h3>
+                    <p>Canttú Café es un encantador refugio ubicado en una esquina céntrica de Huaraz, Perú. Somos especialistas en <strong>desayunos veganos y vegetarianos</strong>, ofreciendo una experiencia gastronómica única con ingredientes 100% naturales y saludables.</p>
+                    <p>Nuestro menú incluye opciones <strong>sin gluten y sin azúcar</strong>, perfectas para personas con necesidades dietéticas especiales. Desde waffles artesanales cargados de frutas frescas hasta wraps nutritivos y hamburguesas vegetarianas, cada plato está preparado con amor y dedicación.</p>
+                    <p>Contamos con <strong>WiFi gratuito</strong>, ambiente acogedor y una atención personalizada donde te explicamos y recomendamos qué pedir según tus gustos.</p>
+                    
+                    <div class="about-features">
+                        <div class="feature-box">
+                            <div class="icon">🌱</div>
+                            <h4>100% Vegano</h4>
+                            <p>Opciones veganas y vegetarianas</p>
+                        </div>
+                        <div class="feature-box">
+                            <div class="icon">🍰</div>
+                            <h4>Sin Gluten</h4>
+                            <p>Menú con opciones GF marcadas</p>
+                        </div>
+                        <div class="feature-box">
+                            <div class="icon">☕</div>
+                            <h4>Café Especial</h4>
+                            <p>Espresso bar de calidad</p>
+                        </div>
+                        <div class="feature-box">
+                            <div class="icon">📶</div>
+                            <h4>WiFi Gratis</h4>
+                            <p>Conexión para trabajar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://media-cdn.tripadvisor.com/4dc06058cb5d6f6533ce62df8f196372a171b101.jpg" alt="Interior de Canttú Café Huaraz">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÚ DESTACADO -->
+    <section class="menu-section" id="menu">
+        <div class="container">
+            <h2 class="section-title fade-in">Nuestro Menú</h2>
+            <p class="section-subtitle fade-in">Precios desde S/20 hasta S/30 • Desayunos, almuerzos y postres artesanales</p>
+            
+            <div class="menu-grid">
+                <div class="menu-card fade-in">
+                    <span class="badge">⭐ Favorito</span>
+                    <img src="https://images.happycow.net/c7d995608c726912d09359226188565235485748.jpeg" alt="Waffles con frutas Canttú Café">
+                    <div class="menu-card-content">
+                        <h3>Waffles Artesanales</h3>
+                        <p>Waffles cargados con fresas, arándanos, plátano, chocolate y crema de maní. El plato estrella de Canttú.</p>
+                        <div class="price">S/25 <span>/ porción</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <span class="badge">🌱 Vegano</span>
+                    <img src="https://images.happycow.net/6f763c8d3181a2037705447340827f7ce629d6df.jpeg" alt="Desayuno vegano Canttú">
+                    <div class="menu-card-content">
+                        <h3>Desayuno Vegano Completo</h3>
+                        <p>Huevo vegano, champiñones salteados, verduras frescas, palta y pan artesanal. Energía pura para tu día.</p>
+                        <div class="price">S/28 <span>/ desayuno</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <span class="badge">🥪 Wrap</span>
+                    <img src="https://images.happycow.net/f2a45f999170c4fd50e68e1d7786891ce45ea1bb.jpeg" alt="Wrap vegetariano Canttú">
+                    <div class="menu-card-content">
+                        <h3>Wraps Especiales</h3>
+                        <p>Wraps rellenos de vegetales frescos, proteína vegetal y salsas caseras. Acompañados de papas doradas.</p>
+                        <div class="price">S/22 <span>/ unidad</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <span class="badge">🍔 Veggie</span>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/2d7c12b8b357fe48a9c60315543deec6aa1c229a.jpg" alt="Hamburguesa vegetariana Canttú">
+                    <div class="menu-card-content">
+                        <h3>Hamburguesa Vegetariana</h3>
+                        <p>Jugosa hamburguesa vegetariana con ingredientes naturales, pan artesanal y guarnición de verduras.</p>
+                        <div class="price">S/24 <span>/ hamburguesa</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <span class="badge">☕ Café</span>
+                    <img src="https://dynamic-media-cdn.tripadvisor.com/e5e73b76f2dd54ecb76f55f7a684ada2584f337e.jpg" alt="Café latte Canttú">
+                    <div class="menu-card-content">
+                        <h3>Cafés Especiales</h3>
+                        <p>Latte art, espresso, capuchinos y refrescos únicos preparados con café de alta calidad y leches vegetales.</p>
+                        <div class="price">S/12 <span>/ desde</span></div>
+                    </div>
+                </div>
+
+                <div class="menu-card fade-in">
+                    <span class="badge">🍰 Postre</span>
+                    <img src="https://images.happycow.net/be8e90cd85584cc155582992d5f1fd79281d4b78.jpeg" alt="Postres Canttú Café">
+                    <div class="menu-card-content">
+                        <h3>Postres Sin Azúcar</h3>
+                        <p>Tortas, galletas y postres sin gluten ni azúcar añadido. Dulzura natural que cuida tu salud.</p>
+                        <div class="price">S/15 <span>/ porción</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <h2 class="section-title fade-in">Galería</h2>
+            <p class="section-subtitle fade-in">Conoce nuestro espacio y nuestras delicias</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item fade-in">
+                    <img src="https://images.happycow.net/ca2b07296254e800c4ce31b80ec0f2c73b0a5aaa.jpeg" alt="Fachada Canttú Café Huaraz">
+                    <div class="gallery-overlay">
+                        <h4>📍 Nuestra Esquina</h4>
+                        <p>Jr. José de Sucre con Jr. Simón Bolívar</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://media-cdn.tripadvisor.com/4dc06058cb5d6f6533ce62df8f196372a171b101.jpg" alt="Interior Canttú Café">
+                    <div class="gallery-overlay">
+                        <h4>🏠 Ambiente Acogedor</h4>
+                        <p>Decoración moderna y relajante</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.happycow.net/c7d995608c726912d09359226188565235485748.jpeg" alt="Waffles Canttú">
+                    <div class="gallery-overlay">
+                        <h4>🧇 Waffles Premium</h4>
+                        <p>Con frutas frescas y toppings</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.happycow.net/6f763c8d3181a2037705447340827f7ce629d6df.jpeg" alt="Desayuno Canttú">
+                    <div class="gallery-overlay">
+                        <h4>🍳 Desayunos Saludables</h4>
+                        <p>100% veganos y nutritivos</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.happycow.net/be8e90cd85584cc155582992d5f1fd79281d4b78.jpeg" alt="Postres Canttú">
+                    <div class="gallery-overlay">
+                        <h4>🍰 Postres Artesanales</h4>
+                        <p>Sin gluten y sin azúcar</p>
+                    </div>
+                </div>
+                <div class="gallery-item fade-in">
+                    <img src="https://images.happycow.net/f2a45f999170c4fd50e68e1d7786891ce45ea1bb.jpeg" alt="Wraps Canttú">
+                    <div class="gallery-overlay">
+                        <h4>🌯 Wraps Especiales</h4>
+                        <p>Rellenos frescos y deliciosos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OPINIONES -->
+    <section class="reviews" id="opiniones">
+        <div class="container">
+            <h2 class="section-title fade-in">Lo Que Dicen Nuestros Clientes</h2>
+            <p class="section-subtitle fade-in">Opiniones reales de TripAdvisor, HappyCow y Google</p>
+            
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">A</div>
+                        <div class="review-info">
+                            <h4>Andrea M.</h4>
+                            <div class="stars">★★★★★</div>
+                            <div class="source">TripAdvisor</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Excelente lugar! Buenísima atención, sus postres son demasiado ricos y las hamburguesas vegetarianas increíbles. Refrescos únicos y buenísimos. ¡Recomiendo mucho el lugar!
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">L</div>
+                        <div class="review-info">
+                            <h4>Lucía R.</h4>
+                            <div class="stars">★★★★★</div>
+                            <div class="source">TripAdvisor</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Postres y café riquísimos con ingredientes naturales y saludables. La atención muy buena y amable, te explican y recomiendan qué pedir. Tienen wifi. ¡Volveré pronto!
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">S</div>
+                        <div class="review-info">
+                            <h4>Symptomatic Celiac</h4>
+                            <div class="stars">★★★★★</div>
+                            <div class="source">FindMeGlutenFree</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Very tasty, GF marked in the menu. Everything is made with care. The gluten-free options for cakes, cookies and desserts are delicious and safe for celiacs.
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">H</div>
+                        <div class="review-info">
+                            <h4>HappyCow User</h4>
+                            <div class="stars">★★★★★</div>
+                            <div class="source">HappyCow</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        A pleasant cafeteria in a central location in Huaraz. Offers several vegetarian and vegan options including breakfast, waffles, burgers, wraps, coffee, juices, sausages, cakes. Gluten and sugar free available. Open every day!
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">V</div>
+                        <div class="review-info">
+                            <h4>Viajero Vegano</h4>
+                            <div class="stars">★★★★★</div>
+                            <div class="source">Google Reviews</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        El mejor café de Huaraz para desayunar. Los wraps y waffles son espectaculares. El ambiente es muy tranquilo y el staff super amable. Precios justos para la calidad que ofrecen.
+                    </div>
+                </div>
+
+                <div class="review-card fade-in">
+                    <div class="review-header">
+                        <div class="review-avatar">M</div>
+                        <div class="review-info">
+                            <h4>María del Carmen</h4>
+                            <div class="stars">★★★★★</div>
+                            <div class="source">TripAdvisor</div>
+                        </div>
+                    </div>
+                    <div class="review-text">
+                        Un encantador refugio para veganos y vegetarianos. La comida es deliciosa, fresca y muy bien presentada. Ideal para desayunar antes de salir de trekking en Huaraz.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UBICACIÓN -->
+    <section class="location" id="ubicacion">
+        <div class="container">
+            <h2 class="section-title fade-in">Encuéntranos</h2>
+            <p class="section-subtitle fade-in">En la esquina principal del centro de Huaraz</p>
+            
+            <div class="location-grid fade-in">
+                <div class="location-info">
+                    <h3>📍 Canttú Café</h3>
+                    
+                    <div class="info-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <h4>Dirección</h4>
+                            <p>Esquina, Jr. José de Sucre con Jr. Simón Bolívar<br>Huaraz 02001, Ancash, Perú</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="icon">📞</div>
+                        <div>
+                            <h4>Teléfono</h4>
+                            <a href="tel:+51933080083">+51 933 080 083</a>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="icon">⏰</div>
+                        <div>
+                            <h4>Horario de Atención</h4>
+                            <p><strong>Lunes a Domingo:</strong> 7:00 AM - 10:00 PM<br>
+                            <em>(Abierto todos los días de la semana)</em></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="icon">💰</div>
+                        <div>
+                            <h4>Rango de Precios</h4>
+                            <p>S/20 - S/30 por plato<br><em>Precios accesibles para la calidad ofrecida</em></p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="icon">🌐</div>
+                        <div>
+                            <h4>Redes Sociales</h4>
+                            <p>
+                                <a href="https://www.instagram.com/canttucafe" target="_blank">Instagram: @canttucafe</a><br>
+                                <a href="https://www.facebook.com/canttucafe" target="_blank">Facebook: Canttú Café</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CAJA DE TELÉFONO DESTACADA -->
+                    <div class="phone-box">
+                        <div class="phone-icon">📞</div>
+                        <div class="phone-details">
+                            <h4>Llámanos Ahora</h4>
+                            <a href="tel:+51933080083">+51 933 080 083</a>
+                        </div>
+                    </div>
+
+                    <div class="hours-badge">
+                        <div class="status">🟢 ABIERTO AHORA</div>
+                        <div class="time">7:00 AM - 10:00 PM</div>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.0!2d-77.529!3d-9.529!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z-9.529LC03Ny41Mjk!5e0!3m2!1ses!2spe!4v1"
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div style="background: var(--black); padding: 15px; text-align: center;">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Canttú+Café+Huaraz+Perú" 
+                           target="_blank" 
+                           style="font-family: 'Playfair Display', serif; color: var(--red); text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: 2px;">
+                           📍 Abrir en Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Canttú Café</h4>
+                <p>
+                    Especialistas en desayunos veganos, waffles artesanales, cafés especiales y postres sin gluten. 
+                    Ubicados en el corazón de Huaraz, Perú.
+                </p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/canttucafe" target="_blank" title="Instagram">📸</a>
+                    <a href="https://www.facebook.com/canttucafe" target="_blank" title="Facebook">📘</a>
+                    <a href="https://wa.me/51933080083" target="_blank" title="WhatsApp">💬</a>
+                    <a href="https://www.tripadvisor.es/Restaurant_Review-g304039-d24050463-Reviews-Canttu_Cafe-Huaraz_Ancash_Region.html" target="_blank" title="TripAdvisor">✈️</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Menú</h4>
+                <ul>
+                    <li><a href="#menu">Waffles Artesanales</a></li>
+                    <li><a href="#menu">Desayunos Veganos</a></li>
+                    <li><a href="#menu">Wraps Especiales</a></li>
+                    <li><a href="#menu">Hamburguesas Veggie</a></li>
+                    <li><a href="#menu">Cafés Especiales</a></li>
+                    <li><a href="#menu">Postres Sin Gluten</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Información</h4>
+                <ul>
+                    <li><a href="#nosotros">Sobre Nosotros</a></li>
+                    <li><a href="#ubicacion">Ubicación</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="tel:+51933080083">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Horario</h4>
+                <ul>
+                    <li style="color: #888; font-family: 'Cormorant Garamond', serif; font-size: 16px;">Lunes - Domingo</li>
+                    <li style="color: var(--red); font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 600; margin: 10px 0; letter-spacing: 2px;">7:00 AM - 10:00 PM</li>
+                    <li style="color: #4CAF50; font-family: 'Lato', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase;">Abierto todos los días</li>
+                </ul>
+                <br>
+                <h4>Contacto</h4>
+                <div class="footer-phone">
+                    <a href="tel:+51933080083">📞 +51 933 080 083</a>
+                </div>
+                <p style="color: #888; font-family: 'Cormorant Garamond', serif; font-size: 16px; margin-top: 10px;">Jr. José de Sucre esq. Simón Bolívar<br>Huaraz, Perú</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2024 Canttú Café. Todos los derechos reservados. | Hecho con ❤️ en Huaraz, Perú</p>
+            <p style="margin-top: 10px;">
+                <a href="https://www.tripadvisor.es/Restaurant_Review-g304039-d24050463-Reviews-Canttu_Cafe-Huaraz_Ancash_Region.html" target="_blank">Ver en TripAdvisor</a> • 
+                <a href="https://www.happycow.net/reviews/canttu-huaraz-283257" target="_blank">Ver en HappyCow</a> • 
+                <a href="https://www.findmeglutenfree.com/biz/canttu-cafe/5907973707005952" target="_blank">Ver en FindMeGlutenFree</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < 50; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                container.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(44, 44, 44, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, var(--gray-dark) 0%, var(--gray-medium) 100%)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
